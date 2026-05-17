@@ -21,6 +21,13 @@ public class GamesController : ControllerBase {
         return Ok(game);
     }
 
+    [HttpPost]
+    public ActionResult<Game> Create([FromBody] Game game) {
+    game.Id = GamesStore.NextId();
+    GamesStore.Games.Add(game);
+    return CreatedAtAction(nameof(GetById), new { id = game.Id }, game);
+    }  
+
     [HttpDelete("{id}")]
     public ActionResult Delete(int id) {
         var game = GamesStore.Games.FirstOrDefault(g => g.Id == id);
